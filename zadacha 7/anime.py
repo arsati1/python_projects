@@ -1,6 +1,6 @@
 import pandas as pd
 df = pd.read_csv(
-    r'data\anime-dataset-2023.csv',
+    r'anime-dataset-2023.csv',
     na_values=['UNKNOWN'],
     usecols=['Genres', 'Score'],
 ).dropna()
