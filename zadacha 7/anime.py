@@ -8,8 +8,8 @@ df['Score'] = df['Score'].astype(float)
 splited = df.assign(Genre=df['Genres'].str.split(',')).explode('Genre')
 splited['Genre'] = splited['Genre'].str.strip()
 average_genre = (
-    splited.groupby('Genre', as_index=False)['Score']
+    splited.groupby('Genre')['Score']
     .mean()
-    .sort_values(by='Score', ascending=False, ignore_index=True)
+    .sort_values(ascending=False)
 )
 print(average_genre)
